@@ -20,7 +20,8 @@ const VetoEntry = ({ veto, teams, active }: IVetoProps) => {
   return (
     <div className={`veto_container ${active ? "active" : ""}`}>
       <div className="veto_map_name">
-        {veto.mapName}
+        <img src={`/maps/${veto.mapName}.png`} className="map_bg" alt="" />
+        <span>{veto.mapName.replace("de_", "")}</span>
       </div>
       <div className="veto_picker">
         <TeamLogo team={teams.filter((team) => team.id === veto.teamId)[0]} />

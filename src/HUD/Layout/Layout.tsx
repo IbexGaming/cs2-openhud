@@ -18,6 +18,7 @@ import { CSGO } from "csgogsi";
 import { Match } from "../../API/types";
 import { useAction } from "../../API/contexts/actions";
 import Brand from "../Brand/Brand";
+import EndScreen from "../EndScreen/EndScreen";
 interface Props {
   game: CSGO;
   match: Match | null;
@@ -91,6 +92,7 @@ const Layout = ({ game, match }: Props) => {
       <Observed player={game.player} />
 
       <Brand />
+      <EndScreen game={game} match={match} />
 
       <TeamBox
         team={left}

@@ -1,0 +1,176 @@
+@keyframes eg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes eg-reveal-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes eg-slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eg-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--main-panel-color);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  animation: eg-fade-in 0.4s ease forwards;
+}
+
+.eg-header {
+  font-family: Montserrat;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white-full);
+  text-transform: uppercase;
+  animation: eg-slide-up 0.45s ease forwards;
+
+  .eg-winner-name {
+    &.CT { color: var(--color-new-ct); }
+    &.T { color: var(--color-new-t); }
+  }
+
+  .eg-map-name {
+    color: var(--white-half);
+  }
+}
+
+.eg-teams {
+  width: 900px;
+  display: flex;
+  background: var(--sub-panel-color);
+  border-radius: var(--border-radius);
+  animation: eg-reveal-scale 0.55s 0.2s ease both;
+}
+
+.eg-divider {
+  width: 2px;
+  background: var(--border-color);
+  margin: 16px 0;
+}
+
+.eg-team-column {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eg-team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: Montserrat;
+
+  .eg-team-name {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--white-full);
+
+    &.CT { color: var(--color-new-ct); }
+    &.T { color: var(--color-new-t); }
+  }
+
+  .eg-team-score {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white-full);
+  }
+}
+
+.eg-series-pips {
+  display: flex;
+  gap: 4px;
+
+  .wins_box {
+    width: 40px;
+    height: 8px;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+
+    &.CT { background-color: rgba(0, 0, 0, 0.6); }
+    &.CT.win { background-color: var(--color-new-ct); }
+    &.T { background-color: rgba(0, 0, 0, 0.6); }
+    &.T.win { background-color: var(--color-new-t); }
+  }
+}
+
+.eg-stats-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: Montserrat;
+  font-size: 13px;
+}
+
+.eg-stats-header {
+  display: flex;
+  color: var(--white-half);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 4px;
+}
+
+.eg-stats-row {
+  display: flex;
+  color: var(--white-full);
+  padding: 3px 0;
+
+  &:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.eg-col-player {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eg-col-stat {
+  width: 36px;
+  text-align: center;
+}
+
+.eg-next-map {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: Montserrat;
+  animation: eg-slide-up 0.45s 0.3s ease both;
+
+  .eg-next-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white-half);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .eg-next-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white-full);
+    text-transform: uppercase;
+  }
+
+  .eg-next-pick {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-transform: uppercase;
+  }
+}
